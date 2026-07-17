@@ -1,7 +1,7 @@
 # 🚗 DQN-Based Lane Keeping Assist (LKA)
 
 ## 📌 Project Overview
-This project implements a Deep Q-Network (DQN) agent designed to perform Lane Keeping Assistance (LKA). The objective of the agent is to keep a simulated vehicle centered within its lane. The project includes a custom Reinforcement Learning environment and a complete training pipeline using PyTorch.
+This project implements a Deep Q-Network (DQN) agent designed to perform Lane Keeping Assistance (LKA). The objective of the agent is to keep a simulated vehicle centered within its lane. The project includes a custom Reinforcement Learning environment and a complete training pipeline using Tensorflow.
 
 ## 🛠️ Environment (`LaneKeepingEnv`)
 A custom simulation environment was built to train the agent. 
