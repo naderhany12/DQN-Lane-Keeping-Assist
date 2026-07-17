@@ -29,12 +29,19 @@ The agent uses a dual-network setup (Policy Network and Target Network) to stabi
   - The model showed excellent learning progress early on.
   - Reached peak performance between episodes 260 and 280, achieving a total reward of **~195**.
   - Encountered a slight exploration drop/catastrophic forgetting in the final 20 episodes (reward stabilized around 150), which is typical in DQN training and leaves room for future hyperparameter tuning.
+ 
+## 💾 Model Checkpointing & Deployment
+To ensure the best policy was preserved, a checkpoint mechanism was integrated:
+- **Automatic Checkpointing:** The training loop was configured to automatically save model weights whenever a `total_reward` exceeding **190** was achieved.
+- **Optimal Results:** During final fine-tuning, the agent reached a peak reward of **~195.01**, and these optimal weights were successfully saved.
+- **Efficient Convergence:** Once the agent demonstrated stable, near-perfect lane-keeping behavior, training was terminated to finalize the model for deployment.
 
-## 🚀 Future Improvements
-- Implement **Soft Updates** ($\tau$) for the Target Network instead of Hard Updates to smooth out training stability in the final episodes.
-- Adjust `epsilon_min` to a lower value (e.g., `0.05`) to allow further exploitation after the agent learns the optimal policy.
-- Expand the State Space to include vehicle velocity and steering angle for more complex physical simulation.
-
+## 🚀 Future Roadmap
+As the project matures, the following features are planned to expand the scope and robustness of the agent:
+- **Advanced Environment Complexity:** Integrating more dynamic variables into the state space (e.g., vehicle velocity and steering angle) to simulate real-world conditions.
+- **Model Scalability:** Testing the current architecture against more complex lane-keeping scenarios, such as curved paths or varied lane widths.
+- **Algorithm Comparison:** Experimenting with other RL algorithms (like PPO or A2C) to compare efficiency and stability against the current DQN implementation.
+- 
 ## 💻 Tech Stack
 - Python 3.x
 - PyTorch (Deep Learning Framework)
